@@ -211,7 +211,7 @@ text(55,93,'el selector de evidencia y el verificador.',24,teal,True)
 end('Tarea de FEVER: el veredicto y la evidencia se evalúan juntos.')
 
 # 3. Un ejemplo
-title('Un ejemplo de la reserva','Objetivo')
+title('Un ejemplo real','Objetivo')
 caja(55,345,850,62,['Afirmación','«Sheryl Lee appeared in an American romantic comedy-drama film.»'],gris)
 caja(55,215,400,105,['Página «Sheryl Lee»','«…had a small part as Karen in Café Society,','written and directed by Woody Allen.»'],claro,size=15)
 centro(480,257,'+',34,teal,True,40)
@@ -219,7 +219,7 @@ caja(505,215,400,105,['Página «Café Society»','La película es una comedia d
 flecha(480,208,480,180)
 caja(330,130,300,45,['Veredicto: SUSTENTADA'],teal,blanco,18)
 text(55,84,'La evidencia completa son las dos oraciones, de dos páginas distintas.',22)
-end('Caso 455 de la reserva de evaluación. La segunda oración se resume en español.')
+end('Caso 455 de la evaluación. La segunda oración se resume en español.')
 
 # 4. Los datos
 title('Los datos: 300 afirmaciones de FEVER','Metodología')
@@ -241,7 +241,7 @@ end('Fuente: FEVER 1.0. Los casos pendientes quedan visibles en los datos y fuer
 
 # 5. La referencia
 title('La referencia: Wikipedia de octubre de 2026','Metodología')
-for x,lineas,fondo,tinta in [(55,['Wikipedia en inglés','1 de octubre de 2026','19 fragmentos'],gris,navy),(275,['Astra','anota cada caso','automáticamente'],claro,navy),(495,['Claude Opus 5.5','revisa 53 casos'],claro,navy),(715,['Referencia','etiqueta + página,','revisión y oración'],teal,blanco)]:
+for x,lineas,fondo,tinta in [(55,['Wikipedia en inglés','1 de octubre de 2026','volcado completo'],gris,navy),(275,['Astra','anota cada caso','automáticamente'],claro,navy),(495,['Claude Opus 5.5','revisa 53 casos'],claro,navy),(715,['Referencia','etiqueta + página,','revisión y oración'],teal,blanco)]:
     caja(x,320,190,85,lineas,fondo,tinta,15)
 for x in [250,470,690]:flecha(x,362,x+20,362)
 text(55,275,'La anotación vio más que los sistemas',22,teal,True)
@@ -295,7 +295,7 @@ for v in [0,5,10,15]:
     pdf.line(215+v*e,158,215+v*e,152)
     centro(215+v*e,136,str(v),14,muted,False,40)
 text(215+15*e+18,172,f'de {num(M["IC95_pp"][0])} a {num(M["IC95_pp"][1])}',18,bold=True)
-text(55,95,'El intervalo del 95 % no incluye el cero: la ventaja no es azar.',22)
+text(55,95,'El intervalo del 95 % no incluye el cero: es poco probable que sea azar.',22)
 end('FEVER adaptado sobre los mismos casos adjudicados. Intervalo por bootstrap pareado con 10.000 remuestreos.')
 
 # 9. Dónde está la mejora
@@ -347,7 +347,7 @@ for y,label,k in [(387,'Clásico, índice parcial','R3_lexico_M2'),(341,'Moderno
 leyenda(370,205,[(nombre,color) for _,nombre,color,_ in CLASES])
 text(55,150,f'Aciertos del moderno con evidencia completa: de {con("R3_bge_M4_orden")} a {con("R4_bge_M4_orden")}.',25,teal,True)
 text(55,112,f'Casos verificables con sus páginas en el índice: de {R["grupo_paginas_R3"]} a {R["grupo_en_indice_completo"]}, sobre {R["n_verificables"]}.',22)
-text(55,78,'Mismos modelos. Análisis exploratorio posterior a la congelación; requiere una reserva nueva.',20)
+text(55,78,'Mismos modelos. Análisis exploratorio: falta confirmarlo con casos nuevos.',20)
 end(f'Búsqueda por título en la exportación completa (R4). Diferencia pareada del moderno: {num(D["pp"])} pp (IC del 95 %: {num(D["IC95_pp"][0])} a {num(D["IC95_pp"][1])}).')
 
 # 13. Embudo

@@ -76,6 +76,11 @@ def paginas_r4(db, claim, previas, k=PAGINAS):
     elegidas = {}
 
     def agregar(r):
+        """Agrega una página a la selección si es nueva y aún queda cupo.
+
+        Args:
+            r: Registro de la página, o None si no se encontró.
+        """
         if r and r["page_id"] not in elegidas and len(elegidas) < k:
             elegidas[r["page_id"]] = r
 
@@ -188,6 +193,14 @@ def evaluar(db):
             any(all((k[1], k[2]) in disponibles for k in grp) for grp in g["evidence_groups"]) for g in ver)
         for nombre, pool in pools.items():
             def cuenta(f):
+                """Cuenta los casos verificables con un grupo completo en una etapa.
+
+                Args:
+                    f: Función que devuelve las claves disponibles en la etapa para un caso.
+
+                Returns:
+                    Número de casos con algún grupo de evidencia completo.
+                """
                 return sum(any(set(map(tuple, grp)) <= f(pool[g["claim_id"]]) for grp in g["evidence_groups"])
                            for g in ver)
             paginas = {cid: set(p["page_ids"][:PAGINAS]) for cid, p in pool.items()}
