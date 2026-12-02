@@ -27,7 +27,7 @@ Usamos 300 afirmaciones: 100 de calibración (para elegir el sistema clásico) y
 | Fuente LaTeX para Overleaf | `deliverables/fuente.zip` |
 | Diapositivas | `deliverables/diapositivas.pdf` |
 | Video | [Ver en YouTube](https://youtu.be/j13_Tp8K3z8) |
-| Datos, pesos y predicciones | [datos.zip](https://github.com/suarezivan/NLP-Project/releases/download/entrega-final/datos.zip) |
+| Datos, pesos y predicciones | [datos.zip](https://apps.diegorbaquero.com/datos.zip) |
 
 ## Estructura de carpetas
 
